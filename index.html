@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CellForge — Asad Mirza</title>
+<meta name="description" content="CellForge: a drag-and-drop cell electrophysiology simulator that runs in the browser. Build cells from published channels, couple them, and simulate vessel networks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+<!-- ── Site Nav ─────────────────────────────────────────── -->
+<div class="site-nav">
+  <a class="site-nav-logo" href="https://dthornz.github.io/website-cv-tools/">A.Mirza <span>/</span> site</a>
+  <a class="site-nav-link" href="https://dthornz.github.io/website-cv-tools/">Home</a>
+  <a class="site-nav-link" href="https://dthornz.github.io/website-cv-tools/AsadMirza_CV.html">CV</a>
+  <div class="nav-dropdown">
+    <a class="site-nav-link curr" href="https://dthornz.github.io/website-cv-tools/projects.html">Projects ▾</a>
+    <div class="nav-dropdown-menu">
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/hodgkin-huxley/">🧠 HH Neuron Model</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/maxwell-boltzmann/">⚛ MB Gas Simulator</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/lbm-cfd/">🌊 LBM CFD Simulator</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/eng-fea-cfd-calc/">⚙ Eng / FEA / CFD Calc</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/academic-ref-validator/">📑 Reference Validator</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/1D-Energy-Transport-Sim/">🌡 1D Energy Transport Sim</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/curve-fitting-studio/">📈 Curve Fitting Studio</a>
+      <a class="nav-dropdown-item" style="color:var(--teal);font-weight:600" href="https://dthornz.github.io/cellforge/">🔬 CellForge</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/website-cv-tools/dissertation.html">📋 PhD Dissertation</a>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-kicker">Computational Cell Electrophysiology</div>
+  <h1 class="hero-title">CellForge<br>Build a Cell, Run It</h1>
+  <p class="hero-sub">A drag-and-drop simulator for excitable and vascular cells: channels, pumps and stores from published models, coupled cells, and whole vessel networks. It runs entirely in your browser.</p>
+  <div class="hero-pills">
+    <span class="pill">Hodgkin–Huxley</span>
+    <span class="pill">Endothelium &amp; Smooth Muscle</span>
+    <span class="pill">Pericytes</span>
+    <span class="pill">Vessel Networks</span>
+    <span class="pill">CellML · SBML</span>
+  </div>
+  <a class="launch-btn" href="app/">Launch CellForge →</a>
+  <div class="hero-meta" style="margin-top:28px">
+    <div><div class="hero-stat-num">14</div><div class="hero-stat-label">Lessons</div></div>
+    <div><div class="hero-stat-num">73,726</div><div class="hero-stat-label">Vessels drawn</div></div>
+    <div><div class="hero-stat-num">4</div><div class="hero-stat-label">Exchange formats</div></div>
+    <div><div class="hero-stat-num">0</div><div class="hero-stat-label">Servers</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     §1  BACKGROUND
+══════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-num">§ 1</div>
+  <h2 class="section-title">What It Is</h2>
+  <div class="section-body">
+    <p>CellForge builds a cell by dragging components onto its membrane: <strong>ion channels, pumps, exchangers, receptors and ER/SR stores</strong>, each taken from a published model.<sup>[1–5]</sup> Set the ion concentrations inside and out, and the resting potential comes out of the model; it is never fixed by hand.</p>
+    <p>From one cell it grows to several joined by <strong>gap junctions</strong> (endothelium, smooth muscle, pericytes), and to <strong>vessel networks</strong> drawn in 2D or generated in 3D, solved lumped, one cell per node, or every cell on its own. Look inside a vessel to see and change its cells one by one.</p>
+    <p>It runs current and voltage clamp, I–V families, parameter sweeps, drugs and bath changes, and it can fit parameters to recordings, rank them by sensitivity, and trace bifurcation diagrams.</p>
+  </div>
+  <div class="callout">
+    <div class="callout-title">Three ways in</div>
+    <strong>Simple mode</strong> shows just the cell and a live scope: right-click the membrane to add a part. The <strong>full workspace</strong> has every panel. The start screen asks who is using it (student, experimental physiologist, computational modeler) and the interface follows; the models and results are the same.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     §2  FEATURES
+══════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-num">§ 2</div>
+  <h2 class="section-title">What It Does</h2>
+  <div class="section-body">
+    <ul style="margin:8px 0 14px 20px;line-height:1.7">
+      <li><strong>Protocols:</strong> current clamp, voltage clamp and I–V families, sweeps, threshold finding, drugs (IC<sub>50</sub> block), bath changes with washout.</li>
+      <li><strong>Your own components:</strong> a template wizard or an equation editor (CellForge, Python, MATLAB or LaTeX syntax) with units checked as you type.</li>
+      <li><strong>Fitting:</strong> least squares to recorded traces (CSV or Axon ABF), with 95 % confidence intervals and an optional global search (CMA-ES).</li>
+      <li><strong>Sensitivity:</strong> partial rank correlation on a Latin hypercube, or Sobol indices.</li>
+      <li><strong>Bifurcation diagrams:</strong> steady states and periodic orbits followed by continuation, with folds and Hopf points located.</li>
+      <li><strong>Channel noise:</strong> stochastic gating by exact channel-number tracking.</li>
+      <li><strong>Vessel networks:</strong> lumped as in the Tsoukias lab's Multiscale model, or cell by cell as in Moshkforoush et al.<sup>[5]</sup></li>
+      <li><strong>Exchange:</strong> open CellML and SBML; export CellML 2.0, SBML L3V2, MATLAB and Python scripts, CSV traces and figures.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     §3  VALIDATION
+══════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-num">§ 3</div>
+  <h2 class="section-title">How Results Are Checked</h2>
+  <div class="section-body">
+    <table class="param-table">
+      <thead><tr><th>Check</th><th>Agreement</th></tr></thead>
+      <tbody>
+        <tr><td>Hodgkin–Huxley, Silva 2007, Kapela 2008 against MATLAB</td><td>~2×10⁻⁵ mV (HH)</td></tr>
+        <tr><td>BioModels SBML files against libRoadRunner</td><td>10⁻¹⁰ to 10⁻² mV</td></tr>
+        <tr><td>Exported MATLAB and Python scripts</td><td>same traces</td></tr>
+        <tr><td>HH Hopf points (Rinzel &amp; Miller 1980)</td><td>9.78 and 154.5 µA/cm²</td></tr>
+        <tr><td>Moshkforoush 2020 Fig. 4E code, same inputs</td><td>0.02 mV (median)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-amber">
+    <div class="callout-title">In the browser</div>
+    Files open through the browser's file picker and save as downloads. Large networks (tens of thousands of vessels) need a fast computer; nothing you build leaves it.
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     §4  LAUNCH
+══════════════════════════════════════════════════════════ -->
+<div class="section" id="demo">
+  <div class="section-num">§ 4</div>
+  <h2 class="section-title">Try It</h2>
+  <div class="section-body">
+    <p>CellForge is a full workspace, so it opens in its own page. New to it? Choose <strong>Build a cell, simply</strong> on the start screen, or take the guided tour, which builds the Hodgkin–Huxley axon from an empty membrane one step at a time.</p>
+  </div>
+  <a class="launch-btn" href="app/">Launch CellForge →</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     REFERENCES
+══════════════════════════════════════════════════════════ -->
+<div class="section" style="margin-top:56px">
+  <div class="section-num">References</div>
+  <h2 class="section-title">References</h2>
+  <ol class="ref-list">
+    <li class="ref-item"><span class="ref-num">[1]</span><span>Hodgkin, A.L. &amp; Huxley, A.F. (1952). A quantitative description of membrane current and its application to conduction and excitation in nerve. <em>J Physiol</em>, 117, 500–544.</span></li>
+    <li class="ref-item"><span class="ref-num">[2]</span><span>Silva, H.S., Kapela, A. &amp; Tsoukias, N.M. (2007). A mathematical model of plasma membrane electrophysiology and calcium dynamics in vascular endothelial cells. <em>Am J Physiol Cell Physiol</em>, 293, C277–C293.</span></li>
+    <li class="ref-item"><span class="ref-num">[3]</span><span>Kapela, A., Bezerianos, A. &amp; Tsoukias, N.M. (2008). A mathematical model of Ca²⁺ dynamics in rat mesenteric smooth muscle cell: agonist and NO stimulation. <em>J Theor Biol</em>, 253, 238–260.</span></li>
+    <li class="ref-item"><span class="ref-num">[4]</span><span>Kapela, A., Bezerianos, A. &amp; Tsoukias, N.M. (2009). A mathematical model of vasoreactivity in rat mesenteric arterioles: I. Myoendothelial communication. <em>Microcirculation</em>, 16, 694–713.</span></li>
+    <li class="ref-item"><span class="ref-num">[5]</span><span>Moshkforoush, A., Ashenagar, B., Harraz, O.F., et al. (2020). The capillary Kir channel as sensor and amplifier of neuronal signals: modeling insights on K⁺-mediated neurovascular communication. <em>PNAS</em>, 117, 16626–16637.</span></li>
+  </ol>
+</div>
+
+</div><!-- end page-wrap -->
+
+<!-- ── Accessibility panel ──────────────────────────────── -->
+<button class="acc-btn" id="accBtn" title="Display settings">⚙</button>
+<div class="acc-panel" id="accPanel">
+  <div class="acc-panel-title">Display Settings</div>
+  <div class="acc-row">
+    <div class="acc-row-label">Theme</div>
+    <div class="acc-toggle-row">
+      <span class="acc-toggle-label">Dark mode</span>
+      <label class="acc-switch"><input type="checkbox" id="darkToggle"><span class="acc-slider"></span></label>
+    </div>
+  </div>
+  <div class="acc-row">
+    <div class="acc-row-label">Font size</div>
+    <div class="acc-btn-group">
+      <button class="acc-opt" data-size="sm">S</button>
+      <button class="acc-opt active" data-size="md">M</button>
+      <button class="acc-opt" data-size="lg">L</button>
+    </div>
+  </div>
+  <div class="acc-row">
+    <div class="acc-row-label">Font style</div>
+    <div class="acc-btn-group">
+      <button class="acc-opt active" data-font="default">Sans</button>
+      <button class="acc-opt" data-font="serif">Serif</button>
+      <button class="acc-opt" data-font="mono">Mono</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+<footer style="text-align:center;padding:20px 24px;font-family:'DM Mono',monospace;font-size:.72em;color:var(--dim);border-top:1px solid var(--border);margin-top:auto">
+  © <span id="cur-year">2026</span> Asad Mirza, Ph.D. · Research Assistant Professor · FIU Biomedical Engineering ·
+  <a href="https://github.com/DThornz/website-cv-tools" target="_blank" style="color:var(--dim)">GitHub</a>
+</footer>
+<script>document.getElementById('cur-year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
